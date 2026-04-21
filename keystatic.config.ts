@@ -1,7 +1,13 @@
 import { config, collection, fields } from '@keystatic/core'
 
 export default config({
-  storage: { kind: 'local' },
+  storage: {
+    kind: 'github',
+    repo: {
+      owner: 'carlosarley',
+      name: 'pisosatm',
+    },
+  },
   ui: {
     brand: { name: 'Pisos ATM' },
   },
