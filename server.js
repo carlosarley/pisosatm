@@ -15,6 +15,14 @@ const handle = app.getRequestHandler()
 app.prepare().then(() => {
   createServer(async (req, res) => {
     try {
+      // Hostinger sits behind a reverse proxy — use the forwarded headers
+      // so Next.js constructs the correct origin (pisosatm.com, not 0.0.0.0:3000)
+      if (req.headers['x-forwarded-host']) {
+        req.headers['host'] = req.headers['x-forwarded-host']
+      }
+      if (req.headers['x-forwarded-proto']) {
+        req.headers['x-forwarded-proto'] = req.headers['x-forwarded-proto']
+      }
       const parsedUrl = parse(req.url, true)
       await handle(req, res, parsedUrl)
     } catch (err) {
