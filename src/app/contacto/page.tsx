@@ -66,18 +66,17 @@ export default function ContactoPage() {
                     </a>
                   </li>
                   <li>
-                    <a
-                      href="mailto:servicioalcliente@pisosatm.com"
-                      className="flex items-center gap-4 p-4 bg-white border border-[#E8D9C4] rounded hover:border-[#B5651D] transition-colors group"
-                    >
-                      <div className="w-10 h-10 bg-[#F5EDE0] rounded-full flex items-center justify-center flex-shrink-0 group-hover:bg-[#B5651D] transition-colors">
-                        <Mail size={18} className="text-[#B5651D] group-hover:text-white transition-colors" />
+                    <div className="flex items-start gap-4 p-4 bg-white border border-[#E8D9C4] rounded">
+                      <div className="w-10 h-10 bg-[#F5EDE0] rounded-full flex items-center justify-center flex-shrink-0 mt-0.5">
+                        <Mail size={18} className="text-[#B5651D]" />
                       </div>
-                      <div>
-                        <p className="text-xs text-[#A08060] mb-0.5">Correo electrónico</p>
-                        <p className="font-semibold text-[#2C1A0E]">servicioalcliente@pisosatm.com</p>
+                      <div className="space-y-1">
+                        <p className="text-xs text-[#A08060] mb-1">Correo electrónico</p>
+                        <a href="mailto:servicioalcliente@pisosatm.com" className="block font-semibold text-[#2C1A0E] hover:text-[#B5651D] transition-colors">servicioalcliente@pisosatm.com</a>
+                        <a href="mailto:pisosatm@hotmail.com" className="block text-sm text-[#2C1A0E] hover:text-[#B5651D] transition-colors">pisosatm@hotmail.com</a>
+                        <a href="mailto:pisosatm@gmail.com" className="block text-sm text-[#2C1A0E] hover:text-[#B5651D] transition-colors">pisosatm@gmail.com</a>
                       </div>
-                    </a>
+                    </div>
                   </li>
                   <li className="flex items-center gap-4 p-4 bg-white border border-[#E8D9C4] rounded">
                     <div className="w-10 h-10 bg-[#F5EDE0] rounded-full flex items-center justify-center flex-shrink-0">

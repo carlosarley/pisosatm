@@ -21,7 +21,7 @@ export async function POST(req: Request) {
 
     await transporter.sendMail({
       from: `"Formulario Pisos ATM" <${process.env.SMTP_USER}>`,
-      to: process.env.SMTP_TO,
+      to: [process.env.SMTP_TO, 'pisosatm@hotmail.com', 'pisosatm@gmail.com'].filter(Boolean).join(', '),
       replyTo: correo,
       subject: `Nuevo contacto de ${nombre} — ${servicio || 'Sin servicio especificado'}`,
       html: `
