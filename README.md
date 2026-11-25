@@ -34,3 +34,14 @@ You can check out [the Next.js GitHub repository](https://github.com/vercel/next
 The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
 
 Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+
+## Editor de contenido (Keystatic)
+
+En produccion /keystatic y /api/keystatic responden 404. Para editar contenido en el servidor:
+1. En hPanel > Node.js > Variables de entorno, agrega KEYSTATIC_ENABLED=true y reinicia la app.
+2. Edita lo que necesites en /keystatic.
+3. Al terminar, borra la variable (o ponla en false) y reinicia.
+En desarrollo local (npm run dev) siempre esta disponible.
+
+## Variables de entorno del formulario de contacto
+SMTP_HOST, SMTP_PORT, SMTP_USER, SMTP_PASS, SMTP_TO, SITE_HOST=pisosatm.com.

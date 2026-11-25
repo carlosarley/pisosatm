@@ -18,6 +18,7 @@ export default function ContactForm() {
       telefono: (form.elements.namedItem("telefono") as HTMLInputElement).value,
       servicio: (form.elements.namedItem("servicio") as HTMLSelectElement).value,
       mensaje: (form.elements.namedItem("mensaje") as HTMLTextAreaElement).value,
+      website: (form.elements.namedItem("website") as HTMLInputElement).value,
     };
 
     try {
@@ -40,6 +41,11 @@ export default function ContactForm() {
 
   return (
     <form onSubmit={handleSubmit} className="space-y-5">
+      {/* Honeypot: invisible para personas, los bots lo llenan */}
+      <div aria-hidden="true" style={{ position: "absolute", left: "-10000px", width: 1, height: 1, overflow: "hidden" }}>
+        <label htmlFor="website">No llenar este campo</label>
+        <input id="website" name="website" type="text" tabIndex={-1} autoComplete="off" />
+      </div>
       <div>
         <label htmlFor="nombre" className="block text-sm font-medium text-[#2C1A0E] mb-1">
           Nombre *
